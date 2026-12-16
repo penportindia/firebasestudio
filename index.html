@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Firebase Studio</title>
+  <link rel="icon" type="image/svg+xml" href="firebase-logo.svg">
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="app.js?v=6" defer></script>
+  <script src="dropdown.js?v=6" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header"><div class="brand"><img class="logo" src="firebase-logo.svg" alt="Firebase" width="40" height="40"><div><h1>Firebase Studio</h1><p>By Penport India</p></div></div><div class="header-actions"><div class="header-center"><span class="live-dot"></span><span id="projectName">No project connected</span></div><span class="badge">READ ONLY</span><button id="demoButton" class="secondary">Try demo</button><button id="connectionToggle" class="secondary">&#9881; Connection</button></div></header>
+    <details id="connectionDrawer" class="connection-drawer" open><summary>Database connection <span>URL, credentials & authentication</span></summary>
+    <section class="card">
+      <h2>Connect your database</h2>
+      <form id="connection">
+        <div class="fields"><label>Realtime Database URL<input id="url" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" required></label><label>Firebase Web API key<input id="apiKey" type="password" placeholder="AIza…" autocomplete="off"></label></div>
+        <div class="auth-line"><label>Authentication<select id="authMode"><option value="public">Public database</option><option value="email">Email & password</option><option value="token">Firebase ID token / database secret</option></select></label><div id="emailFields" class="fields" hidden><label>Email<input id="email" type="email" autocomplete="username"></label><label>Password<input id="password" type="password" autocomplete="current-password"></label></div><label id="tokenField" hidden>ID token / database secret<input id="token" type="password" autocomplete="off"></label></div>
+        <div class="connect-line"><p>API key alone does not grant database access. Protected databases require authentication and permission in Firebase rules.</p><button id="connect" type="submit">Connect database →</button></div>
+      </form>
+    </section>
+    </details>
+    <div id="status" role="status" aria-live="polite">Enter your Firebase Realtime Database URL to get started.</div>
+    <div class="workspace">
+      <aside class="sidebar"><div class="panel-title"><span>DATABASE TREE</span><span class="tiny-badge">JSON</span></div><div class="tree-search"><input id="treeSearch" type="search" placeholder="Find a loaded node&#8230;" aria-label="Search database tree"></div><div id="databaseTree" class="database-tree"><div class="empty">Connect a database<small>Your node hierarchy appears here.</small></div></div><div class="sidebar-bottom"><span class="live-dot"></span> Direct Firebase connection</div></aside>
+    <section class="explorer">
+      <div class="toolbar"><div><p class="eyebrow">DATA WORKSPACE</p><h2 id="nodeTitle">Explore your database</h2></div><div><button id="up" class="secondary" disabled>↑ Parent</button><button id="refresh" class="secondary" disabled>↻ Refresh</button><button id="download" disabled>↓ Download node</button></div></div>
+      <nav id="breadcrumbs" aria-label="Database path">/</nav>
+      <form id="pathForm" class="path-form"><input id="path" aria-label="Node path" placeholder="Jump to path, e.g. users/user123" disabled><button id="go" class="secondary" disabled>Go →</button></form>
+      <div class="stats-grid"><div><span>RECORDS</span><strong id="statRecords">&mdash;</strong><small>Direct children</small></div><div><span>FIELDS</span><strong id="statFields">&mdash;</strong><small>Unique record fields</small></div><div><span>DATA SIZE</span><strong id="statSize">&mdash;</strong><small>Selected node JSON</small></div><div><span>MAX DEPTH</span><strong id="statDepth">&mdash;</strong><small>Nested levels</small></div></div>
+      <details class="child-drawer"><summary>Child nodes <span id="count">No database connected</span></summary><div class="list-heading"><input id="search" type="search" aria-label="Filter child nodes" placeholder="Filter child nodes&#8230;" disabled></div><div id="nodes" class="nodes"></div></details>
+      <div class="preview-heading"><h3>Data browser <span class="tiny-badge">LIVE PREVIEW</span></h3><button id="previewButton" class="secondary" disabled>Reload preview</button></div>
+      <div id="previewHint" class="empty preview-hint">Load a node preview to explore its records in a table.</div>
+      <div id="previewPanel" hidden>
+        <div class="preview-controls">
+          <div class="view-switch" role="group" aria-label="Preview view"><button id="tableView" class="active" aria-pressed="true">Table</button><button id="structureView" class="secondary" aria-pressed="false">Structure</button><button id="jsonView" class="secondary" aria-pressed="false">JSON</button></div>
+          <input id="previewSearch" type="search" aria-label="Search preview" placeholder="Search all fields…">
+          <select id="typeFilter" aria-label="Filter record type"><option value="all">All types</option><option value="object">Object</option><option value="array">Array</option><option value="string">String</option><option value="number">Number</option><option value="boolean">Boolean</option><option value="null">Null</option></select>
+          <button id="clearFilters" class="secondary">Reset</button><button id="exportFiltered" class="secondary">&#8595; Export results</button>
+        </div>
+        <p id="previewNote" class="preview-note">Search and filters apply to loaded records. Click a column heading to sort. Open nested values to inspect their node.</p>
+        <div id="tableWrap" class="table-wrap"><table id="previewTable"><caption class="sr-only">Selected node records</caption><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table><div id="tableEmpty" class="empty" hidden>No records match your filters.</div></div>
+        <div id="structurePanel" class="structure-panel" hidden></div>
+        <pre id="preview" hidden></pre>
+        <div class="pagination"><span id="previewCount" role="status" aria-live="polite"></span><div><label>Rows<select id="pageSize"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label><button id="prevPage" class="secondary">← Previous</button><span id="pageInfo"></span><button id="nextPage" class="secondary">Next →</button></div></div>
+      </div>
+    </section>
+      <aside class="inspector"><div class="panel-title">NODE INSPECTOR <span class="tiny-badge" id="inspectorType">&mdash;</span></div><div class="inspector-content"><p class="eyebrow">SELECTED PATH</p><code id="inspectorPath">/</code><p id="inspectorDescription" class="inspector-description">Select a row to inspect its fields, types and nested values.</p><div class="inspector-actions"><button id="inspectOpen" class="secondary" disabled>Open node &#8599;</button><button id="inspectDownload" class="secondary" disabled>&#8595; JSON</button></div><div class="section-label">FIELD BREAKDOWN</div><div id="inspectorFields" class="inspector-fields"><div class="empty">No data selected</div></div><div class="section-label">RECORD SCHEMA <span id="schemaCount"></span></div><div id="schemaFields" class="schema-fields"><div class="empty">Load data to discover its schema.</div></div></div></aside>
+    </div>
+    <footer>Credentials stay in this tab’s memory. Requests go directly to Firebase. Downloads include all descendants of the selected node.</footer>
+  </main>
+</body>
+</html>
+
